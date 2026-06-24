@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AUREL — Less, made well.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bone:#F5F1E8;
+    --bone-deep:#ECE6D9;
+    --ink:#1A1A1A;
+    --bronze:#8A7355;
+    --bronze-light:#A8916F;
+    --clay:#C9B8A8;
+    --line:#D9D4CC;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bone);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+  a{color:inherit;text-decoration:none;}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 40px;}
+  .eyebrow{
+    font-size:11px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--bronze);
+    font-weight:500;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:26px 40px;
+    background:rgba(245,241,232,.86);
+    backdrop-filter:saturate(140%) blur(6px);
+    border-bottom:0.5px solid var(--line);
+    transition:padding .3s ease;
+  }
+  nav .mark{
+    font-family:'Playfair Display',serif;
+    font-size:20px;letter-spacing:.12em;
+  }
+  nav ul{display:flex;gap:34px;list-style:none;margin:0;padding:0;}
+  nav li a{font-size:13px;letter-spacing:.04em;color:var(--ink);opacity:.75;transition:opacity .2s;}
+  nav li a:hover{opacity:1;}
+  nav .cta{
+    font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+    border:0.5px solid var(--ink);padding:9px 18px;
+  }
+  .navlinks{display:flex;align-items:center;gap:40px;}
+  @media (max-width:760px){ .navlinks ul{display:none;} }
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    min-height:100vh;
+    display:flex;flex-direction:column;justify-content:center;
+    padding-top:120px;padding-bottom:80px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-rule{
+    position:absolute;left:0;right:0;
+    border-top:0.5px solid var(--line);
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1fr;
+    gap:28px;
+  }
+  h1.wordmark{
+    font-family:'Playfair Display',serif;
+    font-weight:500;
+    font-size:clamp(64px,13vw,168px);
+    letter-spacing:.04em;
+    line-height:.92;
+    margin:18px 0 0;
+    opacity:0;
+    transform:translateY(18px);
+    animation:rise .9s ease forwards .15s;
+  }
+  .hero-sub{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    gap:24px;flex-wrap:wrap;
+    margin-top:36px;
+    padding-top:28px;
+    border-top:0.5px solid var(--line);
+    opacity:0;
+    animation:rise .9s ease forwards .45s;
+  }
+  .hero-sub p.tag{
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-size:22px;
+    max-width:380px;
+    margin:0;
+  }
+  .hero-sub .count{
+    font-size:13px;color:var(--bronze);letter-spacing:.04em;text-align:right;
+  }
+  @keyframes rise{ to{opacity:1; transform:translateY(0);} }
+
+  .scroll-cue{
+    position:absolute;bottom:36px;left:40px;
+    font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze);
+    display:flex;align-items:center;gap:10px;
+  }
+  .scroll-cue .bar{width:1px;height:34px;background:var(--bronze);
+    position:relative;overflow:hidden;}
+  .scroll-cue .bar::after{
+    content:'';position:absolute;top:0;left:0;width:100%;height:40%;
+    background:var(--ink);
+    animation:drip 2.2s ease-in-out infinite;
+  }
+  @keyframes drip{0%{top:-40%;}100%{top:100%;}}
+
+  /* ---------- SECTION LABEL ---------- */
+  .section{padding:120px 0;border-top:0.5px solid var(--line);}
+  .section.first{border-top:none;}
+  .label-row{
+    display:flex;justify-content:space-between;align-items:baseline;
+    margin-bottom:64px;flex-wrap:wrap;gap:16px;
+  }
+  h2.head{
+    font-family:'Playfair Display',serif;
+    font-weight:500;
+    font-size:clamp(30px,4vw,46px);
+    margin:0;
+    max-width:640px;
+    line-height:1.15;
+  }
+
+  /* ---------- MANIFESTO ---------- */
+  .manifesto-grid{
+    display:grid;grid-template-columns:1fr 1.2fr;gap:80px;
+  }
+  .manifesto-grid p{
+    font-size:17px;line-height:1.75;color:#3a3a38;
+    margin:0 0 20px;
+  }
+  .manifesto-grid p:last-child{margin-bottom:0;}
+  @media (max-width:880px){ .manifesto-grid{grid-template-columns:1fr;gap:36px;} }
+
+  /* ---------- LEDGER (signature element) ---------- */
+  .ledger{
+    border-top:0.5px solid var(--ink);
+  }
+  .ledger-row{
+    display:grid;
+    grid-template-columns:64px 1fr 160px 120px;
+    align-items:center;
+    padding:22px 0;
+    border-bottom:0.5px solid var(--line);
+    gap:18px;
+    transition:background .25s ease;
+  }
+  .ledger-row:hover{background:var(--bone-deep);}
+  .ledger-row .no{font-size:13px;color:var(--bronze);font-weight:500;}
+  .ledger-row .name{font-size:18px;}
+  .ledger-row .name span{
+    display:block;font-size:12px;color:#7a7569;margin-top:4px;
+  }
+  .ledger-row .material{font-size:13px;color:#666;letter-spacing:.02em;}
+  .ledger-row .swatch{
+    width:100%;height:30px;border:0.5px solid var(--line);
+  }
+  .ledger-head{
+    display:grid;grid-template-columns:64px 1fr 160px 120px;gap:18px;
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze);
+    padding-bottom:14px;
+  }
+  @media (max-width:700px){
+    .ledger-row, .ledger-head{grid-template-columns:36px 1fr 90px;}
+    .ledger-row .swatch{display:none;}
+    .ledger-head > span:nth-child(4){display:none;}
+  }
+  .ledger-foot{
+    padding-top:24px;font-size:13px;color:#7a7569;
+    display:flex;justify-content:space-between;
+  }
+
+  /* ---------- PALETTE ---------- */
+  .palette-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:var(--line);
+    border:0.5px solid var(--line);
+  }
+  .swatch-card{
+    background:var(--bone);
+    aspect-ratio:1/1;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    padding:18px;
+  }
+  .swatch-card .fill{flex:1;margin:-18px -18px 18px -18px;}
+  .swatch-card .name{font-size:13px;font-weight:500;}
+  .swatch-card .hex{font-size:11px;color:#7a7569;letter-spacing:.04em;margin-top:2px;}
+  @media (max-width:700px){ .palette-grid{grid-template-columns:repeat(2,1fr);} }
+
+  /* ---------- QUOTE / POSITIONING ---------- */
+  .quote-section{
+    background:var(--ink);color:var(--bone);
+  }
+  .quote-section .wrap{padding-top:120px;padding-bottom:120px;}
+  .quote-section blockquote{
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-size:clamp(26px,3.6vw,44px);
+    line-height:1.35;
+    max-width:880px;
+    margin:0;
+  }
+  .quote-section cite{
+    display:block;margin-top:36px;font-style:normal;
+    font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--clay);
+  }
+
+  /* ---------- MATERIALS ---------- */
+  .materials-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:40px;
+  }
+  .material-card .swatch{
+    height:220px;margin-bottom:20px;border:0.5px solid var(--line);
+    position:relative;overflow:hidden;
+  }
+  .material-card h3{
+    font-family:'Playfair Display',serif;font-weight:500;font-size:20px;margin:0 0 8px;
+  }
+  .material-card p{font-size:14px;color:#5c5850;line-height:1.6;margin:0;}
+  @media (max-width:880px){ .materials-grid{grid-template-columns:1fr;} }
+
+  /* ---------- NEWSLETTER ---------- */
+  .signup{
+    display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;
+  }
+  form.signup-form{display:flex;border-bottom:1px solid var(--ink);padding-bottom:14px;gap:14px;}
+  form.signup-form input{
+    flex:1;border:none;background:transparent;font-family:'Inter',sans-serif;
+    font-size:16px;outline:none;color:var(--ink);
+  }
+  form.signup-form input::placeholder{color:#9a9486;}
+  form.signup-form button{
+    border:none;background:none;font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--bronze);cursor:pointer;white-space:nowrap;
+  }
+  .signup-note{font-size:13px;color:#7a7569;margin-top:14px;}
+  @media (max-width:880px){ .signup{grid-template-columns:1fr;gap:40px;} }
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:0.5px solid var(--line);padding:60px 0 40px;}
+  .foot-grid{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;
+  }
+  .foot-mark{font-family:'Playfair Display',serif;font-size:18px;letter-spacing:.1em;}
+  footer .legal{font-size:12px;color:#9a9486;}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="mark">AUREL</div>
+  <div class="navlinks">
+    <ul>
+      <li><a href="#manifesto">Philosophy</a></li>
+      <li><a href="#capsule">The capsule</a></li>
+      <li><a href="#materials">Materials</a></li>
+      <li><a href="#join">Join</a></li>
+    </ul>
+    <a class="cta" href="#join">Join the list</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <span class="eyebrow">Brand no. 001 &nbsp;—&nbsp; Established for a smaller wardrobe</span>
+    <h1 class="wordmark">AUREL</h1>
+    <div class="hero-sub">
+      <p class="tag">"Less, made well." A small, permanent capsule of essentials &mdash; built to outlast the season it was bought in.</p>
+      <div class="count">34 pieces.<br>No seasonal drops. No sale racks.</div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span class="bar"></span>Scroll</div>
+</header>
+
+<main>
+
+  <section class="section first" id="manifesto">
+    <div class="wrap">
+      <div class="label-row">
+        <span class="eyebrow">Philosophy</span>
+      </div>
+      <div class="manifesto-grid">
+        <h2 class="head">We stopped designing for the season. We started designing for the decade.</h2>
+        <div class="reveal">
+          <p>AUREL began with a closet full of clothes worn once &mdash; trend pieces that dated within a season, fabric that didn't survive a year of washing. Fast fashion had filled every wardrobe with noise.</p>
+          <p>We built the antidote: a small, considered set of wardrobe staples in elevated fabrics, designed to be worn for ten years, not ten weeks. Every piece is restrained enough to outlast trends, and made well enough to outlast wear.</p>
+          <p>This is not a collection that changes four times a year. It is a capsule that gets slowly, carefully refined &mdash; one piece reconsidered at a time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="capsule">
+    <div class="wrap">
+      <div class="label-row">
+        <span class="eyebrow">The capsule &mdash; no seasons, just a ledger</span>
+        <h2 class="head" style="font-size:20px;font-family:'Inter',sans-serif;font-weight:500;max-width:none;">Updated quarterly. Never replaced.</h2>
+      </div>
+
+      <div class="ledger reveal">
+        <div class="ledger-head">
+          <span>No.</span><span>Piece</span><span>Material</span><span>Swatch</span>
+        </div>
+
+        <div class="ledger-row">
+          <span class="no">01</span>
+          <span class="name">The Oxford shirt<span>Box collar, single chest pocket</span></span>
+          <span class="material">Long-staple cotton</span>
+          <div class="swatch" style="background:#F5F1E8;"></div>
+        </div>
+        <div class="ledger-row">
+          <span class="no">02</span>
+          <span class="name">The wide-leg trouser<span>High rise, tapered hem</span></span>
+          <span class="material">Brushed wool twill</span>
+          <div class="swatch" style="background:#8A7355;"></div>
+        </div>
+        <div class="ledger-row">
+          <span class="no">03</span>
+          <span class="name">The overcoat<span>Single-breasted, raw-edge seam</span></span>
+          <span class="material">Double-faced wool</span>
+          <div class="swatch" style="background:#1A1A1A;"></div>
+        </div>
+        <div class="ledger-row">
+          <span class="no">04</span>
+          <span class="name">The slip dress<span>Bias cut, adjustable strap</span></span>
+          <span class="material">Washed silk</span>
+          <div class="swatch" style="background:#C9B8A8;"></div>
+        </div>
+        <div class="ledger-row">
+          <span class="no">05</span>
+          <span class="name">The everyday tee<span>Boxy fit, dropped shoulder</span></span>
+          <span class="material">Heavyweight cotton jersey</span>
+          <div class="swatch" style="background:#ECE6D9;"></div>
+        </div>
+        <div class="ledger-row">
+          <span class="no">06</span>
+          <span class="name">The tote<span>Open top, internal pocket</span></span>
+          <span class="material">Vegetable-tanned leather</span>
+          <div class="swatch" style="background:#A8916F;"></div>
+        </div>
+
+        <div class="ledger-foot">
+          <span>34 pieces total &mdash; 28 more in the full ledger</span>
+          <a href="#join" style="color:var(--bronze);font-weight:500;">View full capsule &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="palette">
+    <div class="wrap">
+      <div class="label-row">
+        <span class="eyebrow">Brand palette</span>
+        <h2 class="head" style="font-size:20px;font-family:'Inter',sans-serif;font-weight:500;max-width:none;">Tonal, low-saturation, seasonless</h2>
+      </div>
+      <div class="palette-grid reveal">
+        <div class="swatch-card"><div class="fill" style="background:#F5F1E8;"></div><div class="name">Warm bone</div><div class="hex">#F5F1E8</div></div>
+        <div class="swatch-card"><div class="fill" style="background:#1A1A1A;"></div><div class="name" style="color:#F5F1E8;">Espresso black</div><div class="hex" style="color:#C9B8A8;">#1A1A1A</div></div>
+        <div class="swatch-card"><div class="fill" style="background:#8A7355;"></div><div class="name" style="color:#1A1A1A;">Aged bronze</div><div class="hex" style="color:#3a2f22;">#8A7355</div></div>
+        <div class="swatch-card"><div class="fill" style="background:#C9B8A8;"></div><div class="name">Soft clay</div><div class="hex">#C9B8A8</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote-section">
+    <div class="wrap">
+      <blockquote class="reveal">"For people tired of buying the same trend twice, AUREL replaces the seasonal drop with a permanent ledger &mdash; fewer things, worn longer."
+        <cite>Positioning statement &mdash; AUREL, 2026</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="section" id="materials">
+    <div class="wrap">
+      <div class="label-row">
+        <span class="eyebrow">Materials &amp; making</span>
+        <h2 class="head" style="font-size:20px;font-family:'Inter',sans-serif;font-weight:500;max-width:none;">Know what you're wearing</h2>
+      </div>
+      <div class="materials-grid reveal">
+        <div class="material-card">
+          <div class="swatch" style="background:repeating-linear-gradient(45deg, #C9B8A8 0 2px, #EFEAE1 2px 6px);"></div>
+          <h3>Raw linen</h3>
+          <p>Sourced from flax mills we visit each year. Softens with every wash instead of wearing thin.</p>
+        </div>
+        <div class="material-card">
+          <div class="swatch" style="background:radial-gradient(circle at 30% 30%, #D9CFC2 1px, #F5F1E8 1px); background-size:8px 8px;"></div>
+          <h3>Brushed cotton</h3>
+          <p>Long-staple, heavyweight, woven to resist pilling &mdash; built for daily wear, not delicate care.</p>
+        </div>
+        <div class="material-card">
+          <div class="swatch" style="background:repeating-linear-gradient(0deg, #EFEAE1 0 6px, #E0D8CC 6px 7px);"></div>
+          <h3>Unbleached card</h3>
+          <p>Every order ships in recycled, undyed packaging with a single bronze foil seal. No plastic, ever.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="join">
+    <div class="wrap">
+      <div class="signup reveal">
+        <h2 class="head">Join the ledger. Hear about additions before anyone else &mdash; never a sale.</h2>
+        <div>
+          <form class="signup-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Added.';">
+            <input type="email" placeholder="your email" required>
+            <button type="submit">Join &rarr;</button>
+          </form>
+          <p class="signup-note">One email a month. Fabric notes, capsule changes, nothing else.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div class="foot-mark">AUREL</div>
+    <div class="legal">&copy; 2026 AUREL. Less, made well.</div>
+  </div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); } });
+  }, {threshold:.15});
+  reveals.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
